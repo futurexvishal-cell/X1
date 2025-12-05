@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Connect with Vishal</title>
+<style>
+body { font-family:Arial; text-align:center; padding:30px; }
+button { padding:15px 25px; font-size:18px; background:#007bff; color:white; border:none; border-radius:10px; }
+video { width:90%; max-width:400px; border:2px solid black; border-radius:10px; margin-top:20px; display:none; }
+</style>
+</head>
+<body>
+
+<h2>Connect with Vishal</h2>
+<p>Click Connect and give permission to share video</p>
+
+<button id="connectBtn">Connect to Vishal</button>
+
+<video id="cam" autoplay playsinline></video>
+
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+
+<script>
+let peer = new Peer("VISHAL_VIEWER");  // Vishal की fixed ID
+let myPeer = new Peer();               // लड़की के लिए auto random ID
+let myStream = null;
+
+document.getElementById("connectBtn").onclick = async function() {
+
+    let consent = confirm("क्या आप अपना कैमरा Vishal से share करना चाहती हैं?");
+    if (!consent) return;
+
+    try {
+        myStream = await navigator.mediaDevices.getUserMedia({ video:true, audio:false });
+
+        document.getElementById("cam").style.display = "block";
+        document.getElementById("cam").srcObject = myStream;
+
+        myPeer.on("open", () => {
+            let call = myPeer.call("VISHAL_VIEWER", myStream);
+        });
+
+    } catch(err) {
+        alert("Permission denied");
+    }
+}
+</script>
+
+</body>
+</html>

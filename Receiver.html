@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Receiver - Vishal</title>
+<style>
+body { text-align:center; font-family:Arial; padding:20px; }
+video { width:90%; max-width:400px; border:2px solid black; border-radius:10px; }
+</style>
+</head>
+<body>
+
+<h2>Your private video stream</h2>
+<p>जब लड़की connect दबाएगी तो video दिखेगा</p>
+
+<video id="view" autoplay playsinline></video>
+
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+
+<script>
+let video = document.getElementById("view");
+let peer = new Peer("VISHAL_VIEWER");
+
+peer.on("call", call => {
+    call.answer(null);
+    call.on("stream", stream => {
+        video.srcObject = stream;
+    });
+});
+</script>
+
+</body>
+</html>
